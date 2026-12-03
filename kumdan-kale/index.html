@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumdan Kale Anaokulu demosu</title>
+<meta name="description" content="Kumdan Kale Anaokulu: Atakum'da 2–6 yaş için küçük sınıflı anaokulu. Günlük akış, haftalık yemek menüsü, veli yorumları ve ön kayıt.">
+<meta name="theme-color" content="#0B4F5E">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://salih-unutmaz.github.io/kumdan-kale/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Salih Unutmaz, web tasarım">
+<meta property="og:title" content="Kumdan Kale Anaokulu (örnek site)">
+<meta property="og:description" content="Anaokulları için hazırlanmış örnek web sitesi: günlük akış, yemek menüsü, veli yorumları ve ön kayıt formu.">
+<meta property="og:url" content="https://salih-unutmaz.github.io/kumdan-kale/">
+<meta property="og:image" content="https://salih-unutmaz.github.io/kumdan-kale/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Grandstander:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: Atakum kıyısı. Serin köpük zemin, deniz yeşili başlıklar, kum ve güneş vurguları.
+     İçerik sola yaslı; bölümler telefonda tek sütun, geniş ekranda iki sütuna açılır. */
+  --kopuk:#F4FAF9;
+  --beyaz:#FFFFFF;
+  --kum:#F8E9C9;
+  --kum-koyu:#E3C98F;
+  --deniz:#0B4F5E;
+  --dalga:#16899B;
+  --su:#CFECEE;
+  --gunes:#FFC533;
+  --simit:#EF5B3F;
+  --murekkep:#14353C;
+  --gri:#4A666B;
+  --cizgi:#D3E5E5;
+  --font-baslik:"Grandstander","Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --font-govde:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r-s:10px;
+  --r-m:18px;
+  --r-l:28px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kopuk);color:var(--murekkep);font-family:var(--font-govde);font-size:17px;line-height:1.6}
+svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-baslik);color:var(--deniz);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--deniz)}
+:focus-visible{outline:3px solid var(--simit);outline-offset:3px;border-radius:6px}
+.kap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Demo şeridi */
+.demo-serit{margin:0;background:var(--deniz);color:#E3F3F2;font-size:.85rem;text-align:center;padding:7px 20px}
+
+/* Üst bölüm */
+.ust{position:sticky;top:0;z-index:20;background:rgba(244,250,249,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--cizgi)}
+.ust-ic{display:flex;align-items:center;gap:16px;min-height:68px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deniz);font-family:var(--font-baslik);font-weight:800;font-size:1.15rem;line-height:1.1}
+.logo svg{width:42px;height:42px;flex:none}
+.logo small{display:block;font-family:var(--font-govde);font-weight:500;font-size:.76rem;color:var(--gri);margin-top:2px}
+.gezinti{margin-left:auto;display:flex;align-items:center;gap:2px}
+.gezinti a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--murekkep);font-weight:600;font-size:.95rem}
+.gezinti a:hover{background:var(--su)}
+.menu-dugme{display:none;margin-left:auto;font:inherit;font-weight:700;color:var(--deniz);background:var(--beyaz);border:2px solid var(--deniz);border-radius:999px;padding:8px 16px;cursor:pointer}
+.ust-kayit{flex:none}
+@media (max-width:940px){
+  .menu-dugme{display:inline-flex}
+  .ust .ust-kayit{display:none}
+  .gezinti{display:none;position:absolute;left:-20px;right:-20px;top:100%;margin:0;background:var(--beyaz);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 14px;border-bottom:1px solid var(--cizgi);box-shadow:0 18px 30px -22px rgba(11,79,94,.6)}
+  .gezinti.acik{display:flex}
+  .gezinti a{padding:12px 8px;border-radius:var(--r-s)}
+}
+
+/* Düğmeler */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 22px;border-radius:999px;font-family:var(--font-govde);font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-ana{background:var(--gunes);color:#3A2A00;box-shadow:0 4px 0 #D49A0F}
+.btn-ana:hover{transform:translateY(1px);box-shadow:0 3px 0 #D49A0F}
+.btn-ikinci{background:var(--beyaz);color:var(--deniz);border-color:var(--deniz)}
+.btn-ikinci:hover{background:var(--su)}
+
+/* Hero */
+.hero{padding:36px 0 0;overflow:hidden}
+.hero-ic{display:grid;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2rem,6.2vw,3.4rem);font-weight:800;letter-spacing:-.01em}
+.hero-alt{margin-top:16px;font-size:1.1rem;max-width:34em}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.guven{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.guven li{border-left:4px solid var(--gunes);padding-left:12px;font-size:.95rem;color:var(--gri)}
+.guven strong{display:block;font-family:var(--font-baslik);font-size:1.25rem;color:var(--deniz);font-variant-numeric:tabular-nums}
+.hero-resim svg{width:100%;height:auto}
+@media (min-width:560px){.guven{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media (min-width:900px){
+  .hero{padding-top:48px}
+  .hero-ic{grid-template-columns:1.05fr .95fr;gap:28px 40px;grid-template-areas:"metin resim" "guven resim"}
+  .hero-metin{grid-area:metin;align-self:end}
+  .hero-resim{grid-area:resim}
+  .guven{grid-area:guven;align-self:start}
+}
+.dalga-ayrac{display:block;width:100%;height:48px;margin-top:8px}
+
+/* Kısa bilgiler */
+.bilgi{background:var(--deniz);color:#fff}
+.bilgi dl{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 24px;margin:0;padding:22px 0 30px}
+.bilgi dt{font-size:.9rem;color:#BDE2E5}
+.bilgi dd{margin:2px 0 0;font-family:var(--font-baslik);font-weight:700;font-size:1.15rem;line-height:1.25}
+@media (min-width:800px){.bilgi dl{grid-template-columns:repeat(4,1fr)}}
+
+/* Bölümler */
+.bolum{padding:60px 0;scroll-margin-top:72px}
+.bolum-bas{max-width:40em;margin-bottom:28px}
+.bolum-bas h2{font-size:clamp(1.6rem,4.4vw,2.35rem);font-weight:800}
+.bolum-bas p{margin-top:10px;color:var(--gri);font-size:1.05rem}
+.kumlu{background:var(--kum)}
+.sulu{background:var(--su)}
+.duz{background:var(--beyaz)}
+.koyu{background:var(--deniz);color:#fff}
+.koyu h2,.koyu h3{color:#fff}
+.koyu .bolum-bas p{color:#D2EAEA}
+
+/* Sınıflar */
+.siniflar{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.sinif{background:var(--beyaz);border-radius:var(--r-l);padding:22px;border:1px solid var(--cizgi);display:flex;flex-direction:column;gap:10px}
+.sinif-yas{align-self:flex-start;font-family:var(--font-baslik);font-weight:700;padding:4px 14px;border-radius:999px;font-size:.95rem}
+.sinif:nth-child(1) .sinif-yas{background:#FFE7A6;color:#5A4100}
+.sinif:nth-child(2) .sinif-yas{background:#FFD6CC;color:#7A2414}
+.sinif:nth-child(3) .sinif-yas{background:var(--su);color:var(--deniz)}
+.sinif:nth-child(4) .sinif-yas{background:var(--deniz);color:#fff}
+.sinif h3{font-size:1.3rem}
+.sinif p{color:var(--gri);font-size:.98rem}
+.sinif dl{margin:auto 0 0;padding-top:12px;border-top:1px dashed var(--cizgi);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.9rem}
+.sinif dt{color:var(--gri)}
+.sinif dd{margin:0;font-weight:700;color:var(--deniz)}
+
+/* Günlük akış */
+.gun-duzen{display:grid;gap:28px}
+.akis{list-style:none;margin:0;padding:0}
+.akis li{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:13px 0}
+.akis li + li{border-top:1px dashed var(--kum-koyu)}
+.akis time{font-family:var(--font-baslik);font-weight:700;color:var(--deniz);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.akis strong{display:block;color:var(--deniz);font-size:1.02rem}
+.akis span{color:#55503C;font-size:.95rem}
+.not-kart{background:var(--beyaz);border-radius:var(--r-l);padding:22px;border:2px solid var(--deniz)}
+.not-kart h3{font-size:1.2rem}
+.not-kart p{margin-top:8px;color:var(--gri);font-size:.98rem}
+.not-kart ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:.95rem}
+.not-kart li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--cizgi);padding-bottom:6px}
+.not-kart li span{color:var(--gri)}
+.not-kart + .not-kart{margin-top:16px}
+@media (min-width:900px){.gun-duzen{grid-template-columns:1.4fr .9fr;gap:48px;align-items:start}}
+
+/* Yemek menüsü */
+.yemek-izgara{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.gun-kart{background:var(--beyaz);border:2px solid var(--cizgi);border-radius:var(--r-m);padding:18px}
+.gun-kart h3{font-size:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gun-kart dl{margin:10px 0 0;display:grid;gap:10px}
+.gun-kart dt{font-size:.82rem;font-weight:700;color:var(--dalga)}
+.gun-kart dd{margin:0;font-size:.95rem}
+.gun-kart.bugun{border-color:var(--simit)}
+.bugun-etiket{font-family:var(--font-govde);font-size:.75rem;font-weight:700;color:#fff;background:var(--simit);padding:2px 9px;border-radius:999px}
+
+/* Kareler */
+.kareler{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.kare{border-radius:var(--r-m);aspect-ratio:4/3;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;font-weight:700;color:var(--deniz);font-size:.98rem;line-height:1.25}
+.kare svg{position:absolute;right:6%;top:8%;width:48%;height:auto}
+.kare span{position:relative;max-width:60%}
+.k1{background:var(--su)}
+.k2{background:#FFE7A6}
+.k3{background:var(--deniz);color:#fff}
+.k4{background:#FFD6CC}
+.k5{background:var(--kum)}
+.k6{background:#D8EFE0}
+.kare-not{margin-top:14px;font-size:.9rem;color:var(--gri)}
+@media (min-width:800px){.kareler{grid-template-columns:repeat(3,1fr)}}
+
+/* Yorumlar */
+.yorum-duzen{display:grid;gap:22px}
+.puan{background:var(--beyaz);border-radius:var(--r-l);padding:24px}
+.puan-sayi{font-family:var(--font-baslik);font-weight:800;font-size:3.4rem;color:var(--deniz);line-height:1}
+.yildizlar{display:flex;gap:4px;margin:10px 0}
+.yildizlar svg{width:22px;height:22px;fill:var(--gunes)}
+.puan p{color:var(--gri);font-size:.95rem}
+.puan a{display:inline-block;margin-top:10px;font-weight:700}
+.yorumlar{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.yorum{margin:0;background:var(--beyaz);border-radius:var(--r-m);padding:20px;display:flex;flex-direction:column;gap:12px}
+.yorum blockquote{margin:0;font-size:1rem}
+.yorum figcaption{font-size:.9rem;color:var(--gri);margin-top:auto}
+.ornek{align-self:flex-start;font-size:.75rem;font-weight:700;background:var(--kum);color:#65501F;padding:2px 10px;border-radius:999px}
+@media (min-width:900px){.yorum-duzen{grid-template-columns:270px 1fr;align-items:start}}
+
+/* Kayıt */
+.kayit-duzen{display:grid;gap:28px}
+.adimlar{margin:24px 0 0;padding:0;list-style:none;counter-reset:adim;display:grid;gap:14px}
+.adimlar li{counter-increment:adim;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;color:#E6F4F4}
+.adimlar li::before{content:counter(adim);width:40px;height:40px;border-radius:50%;background:var(--gunes);color:#3A2A00;font-family:var(--font-baslik);font-weight:800;display:grid;place-items:center}
+.form-kart{background:var(--beyaz);color:var(--murekkep);border-radius:var(--r-l);padding:22px}
+.form-kart h3{color:var(--deniz);font-size:1.3rem;margin-bottom:14px}
+.alan{display:grid;gap:6px;margin-bottom:14px}
+.alan label{font-weight:600;font-size:.95rem}
+.alan input,.alan select,.alan textarea{font:inherit;padding:11px 13px;border:2px solid var(--cizgi);border-radius:var(--r-s);background:#fff;color:var(--murekkep);width:100%;min-width:0}
+.alan textarea{min-height:84px;resize:vertical}
+.iki{display:grid;gap:0 14px}
+.onay{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:.9rem;margin:4px 0 16px}
+.onay input{width:20px;height:20px;margin:2px 0 0}
+.kvkk{font-size:.88rem;color:var(--gri);margin-bottom:16px}
+.kvkk summary{cursor:pointer;font-weight:700;color:var(--deniz)}
+.kvkk p{margin-top:8px}
+.form-kart .btn{width:100%}
+.form-mesaj{margin-top:14px;padding:14px;border-radius:var(--r-s);background:#E1F4E7;color:#14532D;font-weight:600;font-size:.95rem}
+@media (min-width:520px){.iki{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.kayit-duzen{grid-template-columns:1fr 1fr;gap:48px;align-items:start}.form-kart{padding:28px}}
+
+/* SSS */
+.sss{max-width:820px}
+.sss details{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:var(--r-m);padding:0 18px}
+.sss details + details{margin-top:10px}
+.sss summary{cursor:pointer;font-weight:700;color:var(--deniz);padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";font-family:var(--font-baslik);font-size:1.5rem;line-height:1;color:var(--dalga);flex:none}
+.sss details[open] summary::after{content:"\2212"}
+.sss details p{padding:0 0 16px;color:var(--gri)}
+
+/* İletişim */
+.iletisim-duzen{display:grid;gap:24px}
+.adres dl{display:grid;gap:14px;margin:0}
+.adres dt{font-size:.85rem;font-weight:700;color:var(--deniz)}
+.adres dd{margin:2px 0 0}
+.adres small{color:#6A6248}
+.adres .dugmeler{margin-top:22px}
+.harita{border-radius:var(--r-l);overflow:hidden;border:2px solid var(--deniz);background:var(--su);min-height:250px;display:flex}
+.harita svg{width:100%;height:auto;min-height:250px}
+@media (min-width:900px){.iletisim-duzen{grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}}
+
+/* Alt bölüm */
+.alt{background:var(--deniz);color:#CDE5E6;padding:34px 0 104px;font-size:.92rem}
+.alt-ic{display:grid;gap:18px}
+.alt strong{font-family:var(--font-baslik);font-size:1.15rem;color:#fff}
+.alt nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.alt a{color:#fff}
+@media (min-width:720px){.alt{padding-bottom:34px}.alt-ic{grid-template-columns:1.2fr 1fr;align-items:start}}
+
+/* Telefon alt çubuğu */
+.alt-cubuk{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--cizgi)}
+.alt-cubuk a{min-height:46px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--deniz);color:var(--deniz);background:var(--beyaz)}
+.alt-cubuk a.vurgu{background:var(--gunes);border-color:var(--gunes);color:#3A2A00}
+@media (min-width:720px){.alt-cubuk{display:none}}
+
+/* Hareket: yalnızca hero'daki bayraklar ve tekne */
+@media (prefers-reduced-motion:no-preference){
+  .bayrak{transform-box:fill-box;transform-origin:left center;animation:dalgalan 2.4s ease-in-out infinite alternate}
+  .tekne{transform-box:fill-box;transform-origin:center bottom;animation:salla 4s ease-in-out infinite alternate}
+  @keyframes dalgalan{from{transform:skewY(-7deg)}to{transform:skewY(7deg) scaleX(.92)}}
+  @keyframes salla{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
+}
+</style>
+</head>
+<body>
+
+<p class="demo-serit">Demo sayfa. Kumdan Kale hayali bir okuldur, buradaki bilgiler örnektir.</p>
+
+<header class="ust">
+  <div class="kap ust-ic">
+    <a class="logo" href="#ust" aria-label="Kumdan Kale Anaokulu, sayfa başı">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="#0B4F5E"/>
+        <g fill="#F8E9C9">
+          <rect x="10" y="23" width="9" height="13"/>
+          <rect x="29" y="23" width="9" height="13"/>
+          <rect x="18" y="17" width="12" height="19"/>
+          <rect x="10" y="20" width="3" height="4"/><rect x="16" y="20" width="3" height="4"/>
+          <rect x="29" y="20" width="3" height="4"/><rect x="35" y="20" width="3" height="4"/>
+          <rect x="18" y="14" width="3" height="4"/><rect x="22.5" y="14" width="3" height="4"/><rect x="27" y="14" width="3" height="4"/>
+        </g>
+        <path d="M21.5 36v-6a2.5 2.5 0 0 1 5 0v6z" fill="#0B4F5E"/>
+        <path d="M24 14V6.5" stroke="#F8E9C9" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M24.5 6.5l7 2.6-7 2.6z" fill="#EF5B3F"/>
+      </svg>
+      <span>Kumdan Kale<small>Anaokulu, Atakum</small></span>
+    </a>
+    <button class="menu-dugme" id="menu-dugme" type="button" aria-expanded="false" aria-controls="gezinti">Menü</button>
+    <nav class="gezinti" id="gezinti" aria-label="Sayfa bölümleri">
+      <a href="#siniflar">Sınıflar</a>
+      <a href="#gun">Bir günümüz</a>
+      <a href="#yemek">Yemek menüsü</a>
+      <a href="#yorumlar">Veli yorumları</a>
+      <a href="#sss">Sorular</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-ana ust-kayit" href="#kayit">Ön kayıt yap</a>
+  </div>
+</header>
+
+<main id="ust">
+
+<section class="hero">
+  <div class="kap hero-ic">
+    <div class="hero-metin">
+      <h1>Her gün oyunla başlar, anlatacak bir hikâyeyle biter.</h1>
+      <p class="hero-alt">Kumdan Kale, Atakum'da 2–6 yaş arası çocuklar için küçük sınıflı bir anaokulu. Günümüzün nasıl geçtiğini, bu hafta ne yediğimizi ve velilerimizin ne dediğini bu sayfada açıkça paylaşıyoruz.</p>
+      <div class="dugmeler">
+        <a class="btn btn-ana" href="#kayit">Ön kayıt yap</a>
+        <a class="btn btn-ikinci" href="https://wa.me/?text=Merhaba%2C%20%C3%B6n%20kay%C4%B1t%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a>
+      </div>
+    </div>
+    <div class="hero-resim">
+      <svg viewBox="0 0 560 470" role="img" aria-label="Kumsalda bayraklı bir kumdan kale, arkada deniz, yelkenli ve martılar">
+        <defs><clipPath id="kiyi"><path d="M70,80 C150,0 360,-6 468,56 C566,112 580,290 506,378 C428,468 190,480 92,404 C-8,326 -4,164 70,80Z"/></clipPath></defs>
+        <path d="M70,80 C150,0 360,-6 468,56 C566,112 580,290 506,378 C428,468 190,480 92,404 C-8,326 -4,164 70,80Z" fill="#CFECEE"/>
+        <g clip-path="url(#kiyi)">
+          <circle cx="438" cy="118" r="66" fill="#FFE08A" opacity=".55"/>
+          <circle cx="438" cy="118" r="44" fill="#FFC533"/>
+          <g fill="#FFFFFF">
+            <ellipse cx="150" cy="98" rx="46" ry="17"/><ellipse cx="184" cy="86" rx="30" ry="15"/>
+            <ellipse cx="322" cy="62" rx="34" ry="12"/>
+          </g>
+          <path d="M0,238 C70,224 130,250 200,238 C270,226 330,250 400,238 C460,228 520,246 560,238 V345 H0Z" fill="#16899B"/>
+          <g fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round">
+            <path d="M28,272 q20,-9 40,0 t40,0"/>
+            <path d="M408,266 q20,-9 40,0 t40,0"/>
+            <path d="M186,292 q16,-7 32,0 t32,0"/>
+          </g>
+          <path d="M0,332 C120,302 300,308 560,328 V470 H0Z" fill="#F8E9C9"/>
+        </g>
+        <g class="tekne">
+          <path d="M98,236 h60 l-10,15 h-40z" fill="#0B4F5E"/>
+          <path d="M128,236 V186" stroke="#0B4F5E" stroke-width="3" stroke-linecap="round"/>
+          <path d="M131,190 V230 H160Z" fill="#FFFFFF"/>
+          <path d="M125,198 V230 H104Z" fill="#FFD6CC"/>
+        </g>
+        <g fill="none" stroke="#0B4F5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M214,150 q10,-11 19,0 q9,-11 19,0"/>
+          <path d="M270,122 q7,-8 14,0 q7,-8 14,0"/>
+          <path d="M62,176 q8,-9 15,0 q7,-9 15,0"/>
+        </g>
+        <ellipse cx="300" cy="394" rx="172" ry="20" fill="#E3C98F"/>
+        <g fill="#EBD3A0">
+          <rect x="196" y="276" width="62" height="114" rx="4"/>
+          <rect x="196" y="262" width="15" height="18" rx="2"/><rect x="219.500" y="262" width="15" height="18" rx="2"/><rect x="243" y="262" width="15" height="18" rx="2"/>
+          <rect x="342" y="290" width="62" height="100" rx="4"/>
+          <rect x="342" y="276" width="15" height="18" rx="2"/><rect x="365.500" y="276" width="15" height="18" rx="2"/><rect x="389" y="276" width="15" height="18" rx="2"/>
+        </g>
+        <g fill="#F3DFB3">
+          <rect x="246" y="232" width="108" height="160" rx="4"/>
+          <rect x="246" y="216" width="18" height="20" rx="2"/><rect x="276" y="216" width="18" height="20" rx="2"/><rect x="306" y="216" width="18" height="20" rx="2"/><rect x="336" y="216" width="18" height="20" rx="2"/>
+        </g>
+        <path d="M282,392 v-40 a18,18 0 0 1 36,0 v40z" fill="#0B4F5E"/>
+        <g fill="#0B4F5E" opacity=".8">
+          <rect x="266" y="262" width="14" height="22" rx="7"/><rect x="320" y="262" width="14" height="22" rx="7"/>
+          <rect x="220" y="306" width="14" height="20" rx="7"/><rect x="366" y="318" width="14" height="20" rx="7"/>
+        </g>
+        <g fill="#D4B776">
+          <circle cx="262" cy="332" r="3"/><circle cx="338" cy="308" r="3"/><circle cx="210" cy="358" r="3"/><circle cx="392" cy="362" r="3"/><circle cx="300" cy="302" r="2.500"/>
+        </g>
+        <g stroke="#0B4F5E" stroke-width="3" stroke-linecap="round">
+          <path d="M300,216 V160"/><path d="M227,262 V224"/><path d="M373,276 V240"/>
+        </g>
+        <path class="bayrak" d="M301,162 L336,173 L301,186Z" fill="#EF5B3F"/>
+        <path class="bayrak" d="M228,226 L252,234 L228,243Z" fill="#FFC533"/>
+        <path class="bayrak" d="M374,242 L398,250 L374,259Z" fill="#16899B"/>
+        <path d="M420,364 h50 l-7,44 h-36z" fill="#FFC533"/>
+        <path d="M422,366 C428,336 462,336 468,366" fill="none" stroke="#EF5B3F" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="445" cy="365" rx="25" ry="5" fill="#DDA51A"/>
+        <path d="M130,354 L148,404" stroke="#EF5B3F" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="152" cy="414" rx="12" ry="16" transform="rotate(-20 152 414)" fill="#16899B"/>
+        <path d="M96,404 l5,11 12,1 -9,8 3,12 -11,-6 -11,6 3,-12 -9,-8 12,-1z" fill="#EF5B3F"/>
+      </svg>
+    </div>
+    <ul class="guven">
+      <li><strong>4,9 / 5</strong>Google puanı, 112 veli yorumu</li>
+      <li><strong>07.30 – 18.30</strong>Hafta içi her gün açık</li>
+      <li><strong>En fazla 14</strong>Bir sınıftaki çocuk sayısı</li>
+    </ul>
+  </div>
+  <svg class="dalga-ayrac" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,62 480,0 720,30 C960,60 1200,0 1440,30 V60 H0Z" fill="#0B4F5E"/></svg>
+</section>
+
+<section class="bilgi" aria-label="Kısa bilgiler">
+  <div class="kap">
+    <dl>
+      <div><dt>Yaş grubu</dt><dd>2–6 yaş</dd></div>
+      <div><dt>Kadro</dt><dd>Her sınıfta 2 eğitimci</dd></div>
+      <div><dt>Bahçe</dt><dd>400 m², kum havuzlu</dd></div>
+      <div><dt>Servis</dt><dd>Atakum ve İlkadım</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="bolum" id="siniflar">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Dört sınıf, dört yaş grubu</h2>
+      <p>Her sınıfta bir öğretmen ve bir yardımcı öğretmen bulunur. Mevcut dolduğunda o sınıfa yeni kayıt almıyoruz.</p>
+    </div>
+    <div class="siniflar">
+      <article class="sinif">
+        <div class="sinif-yas">2 yaş</div>
+        <h3>Deniz Yıldızları</h3>
+        <p>Okula alışma yılı. Tuvalet eğitimi, kendi kendine yemek yeme ve ilk arkadaşlıklar bu sınıfın işi.</p>
+        <dl><div><dt>Mevcut</dt><dd>10 çocuk</dd></div><div><dt>Uyku</dt><dd>Her gün</dd></div></dl>
+      </article>
+      <article class="sinif">
+        <div class="sinif-yas">3 yaş</div>
+        <h3>Yengeçler</h3>
+        <p>Parmak boyası, kum ve su oyunlarıyla el becerisi gelişir. Sıra beklemek ve paylaşmak oyunun içinde öğrenilir.</p>
+        <dl><div><dt>Mevcut</dt><dd>12 çocuk</dd></div><div><dt>Uyku</dt><dd>Her gün</dd></div></dl>
+      </article>
+      <article class="sinif">
+        <div class="sinif-yas">4 yaş</div>
+        <h3>Martılar</h3>
+        <p>Drama, ritim ve İngilizce oyunları başlar. Çocuklar duygularını anlatmayı ve grup içinde söz almayı dener.</p>
+        <dl><div><dt>Mevcut</dt><dd>14 çocuk</dd></div><div><dt>Uyku</dt><dd>İsteyene</dd></div></dl>
+      </article>
+      <article class="sinif">
+        <div class="sinif-yas">5–6 yaş</div>
+        <h3>Kaptanlar</h3>
+        <p>Okula hazırlık yılı. Kalem tutma, ses farkındalığı, sayı oyunları ve yirmi dakika masa başında çalışma alışkanlığı.</p>
+        <dl><div><dt>Mevcut</dt><dd>14 çocuk</dd></div><div><dt>Uyku</dt><dd>Kitap saati</dd></div></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bolum kumlu" id="gun">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Bir günümüz saat saat böyle geçiyor</h2>
+      <p>Çocuğunuzun hangi saatte ne yaptığını tahmin etmek zorunda kalmayın. Bütün sınıflar aynı günlük akışı izler.</p>
+    </div>
+    <div class="gun-duzen">
+      <ol class="akis">
+        <li><time>07.30</time><div><strong>Karşılama</strong><span>Öğretmen kapıda karşılar, serbest oyunla güne ısınırız.</span></div></li>
+        <li><time>08.30</time><div><strong>Kahvaltı</strong><span>Okul mutfağında hazırlanan sıcak kahvaltı.</span></div></li>
+        <li><time>09.15</time><div><strong>Sabah çemberi</strong><span>Yoklama, takvim, hava durumu ve günün planı.</span></div></li>
+        <li><time>09.45</time><div><strong>Atölye</strong><span>Sanat, müzik, drama, mutfak ya da bilim. Her gün biri.</span></div></li>
+        <li><time>11.00</time><div><strong>Bahçe</strong><span>Kum havuzu, tırmanma ve top oyunları. Yağmurda kapalı oyun salonu.</span></div></li>
+        <li><time>12.00</time><div><strong>Öğle yemeği</strong><span>Haftalık menüden, okul mutfağında pişer.</span></div></li>
+        <li><time>12.45</time><div><strong>Uyku ve dinlenme</strong><span>2–4 yaş uyur, 5–6 yaş sessiz kitap saati yapar.</span></div></li>
+        <li><time>14.30</time><div><strong>İkindi kahvaltısı</strong><span>Meyve, süt ve ev yapımı bir atıştırmalık.</span></div></li>
+        <li><time>15.00</time><div><strong>İngilizce ve okula hazırlık</strong><span>Oyunla İngilizce. Kaptanlar sınıfında okula hazırlık çalışması.</span></div></li>
+        <li><time>16.00</time><div><strong>Serbest oyun</strong><span>Bahçede ya da oyun salonunda.</span></div></li>
+        <li><time>17.00</time><div><strong>Uğurlama</strong><span>18.30'a kadar sürer. Öğretmen günün özetini veliye yazar.</span></div></li>
+      </ol>
+      <div>
+        <div class="not-kart">
+          <h3>Akşam özeti</h3>
+          <p>Her gün saat 17.00'de öğretmenimiz size kısa bir mesaj yollar: ne yedi, uyudu mu, günü nasıl geçti.</p>
+        </div>
+        <div class="not-kart">
+          <h3>Bu ayın atölyeleri</h3>
+          <ul>
+            <li>Pazartesi <span>Sanat</span></li>
+            <li>Salı <span>Müzik ve ritim</span></li>
+            <li>Çarşamba <span>Drama</span></li>
+            <li>Perşembe <span>Mutfak</span></li>
+            <li>Cuma <span>Bilim deneyleri</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="yemek">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Bu haftanın yemek menüsü</h2>
+      <p>Menüyü diyetisyenimiz hazırlar, her ay başında bu sayfada yayınlarız. Alerjisi olan çocuklar için ayrı tabak çıkar.</p>
+    </div>
+    <div class="yemek-izgara">
+      <article class="gun-kart" data-gun="1">
+        <h3>Pazartesi</h3>
+        <dl>
+          <div><dt>Kahvaltı</dt><dd>Beyaz peynir, zeytin, domates, tam buğday ekmeği, süt</dd></div>
+          <div><dt>Öğle</dt><dd>Mercimek çorbası, tavuklu pilav, yoğurt</dd></div>
+          <div><dt>İkindi</dt><dd>Meyve tabağı, ev kurabiyesi</dd></div>
+        </dl>
+      </article>
+      <article class="gun-kart" data-gun="2">
+        <h3>Salı</h3>
+        <dl>
+          <div><dt>Kahvaltı</dt><dd>Menemen, peynir, salatalık, ıhlamur</dd></div>
+          <div><dt>Öğle</dt><dd>Kuru fasulye, bulgur pilavı, cacık</dd></div>
+          <div><dt>İkindi</dt><dd>Sütlaç</dd></div>
+        </dl>
+      </article>
+      <article class="gun-kart" data-gun="3">
+        <h3>Çarşamba</h3>
+        <dl>
+          <div><dt>Kahvaltı</dt><dd>Haşlanmış yumurta, peynir, bal, süt</dd></div>
+          <div><dt>Öğle</dt><dd>Tarhana çorbası, fırında köfte ve patates, mevsim salatası</dd></div>
+          <div><dt>İkindi</dt><dd>Mevsim meyvesi, galeta</dd></div>
+        </dl>
+      </article>
+      <article class="gun-kart" data-gun="4">
+        <h3>Perşembe</h3>
+        <dl>
+          <div><dt>Kahvaltı</dt><dd>Omlet, zeytin, domates, kuşburnu çayı</dd></div>
+          <div><dt>Öğle</dt><dd>Zeytinyağlı taze fasulye, şehriyeli pilav, yoğurt</dd></div>
+          <div><dt>İkindi</dt><dd>Havuçlu kek, süt</dd></div>
+        </dl>
+      </article>
+      <article class="gun-kart" data-gun="5">
+        <h3>Cuma</h3>
+        <dl>
+          <div><dt>Kahvaltı</dt><dd>Peynirli gözleme, salatalık, süt</dd></div>
+          <div><dt>Öğle</dt><dd>Fırında balık, mısır ekmeği, havuç salatası</dd></div>
+          <div><dt>İkindi</dt><dd>Yoğurtlu meyve</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bolum duz" id="kareler">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Okuldan kareler</h2>
+      <p>Bahçeden uyku odasına, çocuğunuzun gün boyu kullandığı alanlar.</p>
+    </div>
+    <div class="kareler">
+      <div class="kare k1">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="44" r="26" fill="#0B4F5E"/><rect x="34" y="62" width="8" height="36" rx="3" fill="#B98A4A"/><path d="M62 96 L98 58" stroke="#EF5B3F" stroke-width="8" stroke-linecap="round"/><path d="M98 58 V98" stroke="#0B4F5E" stroke-width="6" stroke-linecap="round"/><path d="M16 100 H110" stroke="#0B4F5E" stroke-width="4" stroke-linecap="round"/></svg>
+        <span>Oyun bahçesi</span>
+      </div>
+      <div class="kare k2">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="56" cy="64" rx="44" ry="34" fill="#FFFFFF"/><circle cx="78" cy="78" r="7" fill="#FFE7A6"/><circle cx="34" cy="54" r="7" fill="#EF5B3F"/><circle cx="54" cy="42" r="7" fill="#16899B"/><circle cx="76" cy="50" r="7" fill="#0B4F5E"/><circle cx="34" cy="76" r="7" fill="#FFC533"/><path d="M72 100 L108 30" stroke="#B98A4A" stroke-width="6" stroke-linecap="round"/><path d="M104 38 L110 26" stroke="#EF5B3F" stroke-width="8" stroke-linecap="round"/></svg>
+        <span>Sanat atölyesi</span>
+      </div>
+      <div class="kare k3">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M74 22a38 38 0 1 0 28 62a31 31 0 1 1 -28 -62z" fill="#FFC533"/><circle cx="30" cy="34" r="4" fill="#FFFFFF"/><circle cx="20" cy="66" r="3" fill="#FFFFFF"/><circle cx="48" cy="18" r="3" fill="#FFFFFF"/></svg>
+        <span>Uyku odası</span>
+      </div>
+      <div class="kare k4">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="36" fill="#FFFFFF"/><circle cx="60" cy="64" r="23" fill="none" stroke="#D3E5E5" stroke-width="3"/><path d="M14 28 V100" stroke="#0B4F5E" stroke-width="5" stroke-linecap="round"/><path d="M8 28 V46 a6 6 0 0 0 12 0 V28" fill="none" stroke="#0B4F5E" stroke-width="4" stroke-linecap="round"/><ellipse cx="106" cy="40" rx="7" ry="12" fill="#0B4F5E"/><path d="M106 50 V100" stroke="#0B4F5E" stroke-width="5" stroke-linecap="round"/></svg>
+        <span>Yemekhane</span>
+      </div>
+      <div class="kare k5">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 38 C46 28 28 28 14 36 V92 C28 84 46 84 60 94Z" fill="#FFFFFF"/><path d="M60 38 C74 28 92 28 106 36 V92 C92 84 74 84 60 94Z" fill="#FFFFFF"/><path d="M60 38 V94" stroke="#0B4F5E" stroke-width="3"/><path d="M24 50 C32 46 42 46 50 50 M24 62 C32 58 42 58 50 62 M70 50 C78 46 88 46 96 50 M70 62 C78 58 88 58 96 62" fill="none" stroke="#16899B" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Kitap köşesi</span>
+      </div>
+      <div class="kare k6">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 100 C30 74 62 74 84 100Z" fill="#E3C98F"/><path d="M58 48 h44 l-6 40 h-32z" fill="#FFC533"/><path d="M60 50 C66 26 94 26 100 50" fill="none" stroke="#EF5B3F" stroke-width="5" stroke-linecap="round"/><path d="M26 40 L38 80" stroke="#EF5B3F" stroke-width="6" stroke-linecap="round"/><ellipse cx="41" cy="88" rx="9" ry="12" transform="rotate(-18 41 88)" fill="#16899B"/></svg>
+        <span>Kum havuzu</span>
+      </div>
+    </div>
+    <p class="kare-not">Demo notu: gerçek sitede bu alanda okulun kendi fotoğrafları yer alır.</p>
+  </div>
+</section>
+
+<section class="bolum sulu" id="yorumlar">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Velilerimiz ne diyor</h2>
+    </div>
+    <div class="yorum-duzen">
+      <div class="puan">
+        <div class="puan-sayi">4,9</div>
+        <div class="yildizlar" role="img" aria-label="5 üzerinden 4,9 yıldız">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.100l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.100l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.100l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.100l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.100l6.9-.8z"/></svg>
+        </div>
+        <p>Google'da 112 veli yorumunun ortalaması.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=anaokulu+Atakum+Samsun">Yorumların tamamını Google'da okuyun</a>
+      </div>
+      <div class="yorumlar">
+        <figure class="yorum">
+          <span class="ornek">Örnek yorum</span>
+          <blockquote>Kızım ilk hafta ağlayarak gitti, ikinci hafta servise koşarak bindi. Öğretmeninin her akşam yazdığı gün özeti bizi çok rahatlattı.</blockquote>
+          <figcaption>A. K., 3 yaş velisi</figcaption>
+        </figure>
+        <figure class="yorum">
+          <span class="ornek">Örnek yorum</span>
+          <blockquote>Yemek menüsünün her ay paylaşılması ve alerji konusundaki titizlik, okula en çok güvendiğimiz konu oldu.</blockquote>
+          <figcaption>S. D., 4 yaş velisi</figcaption>
+        </figure>
+        <figure class="yorum">
+          <span class="ornek">Örnek yorum</span>
+          <blockquote>Oğlum ilkokula kalem tutmayı, sırasını beklemeyi ve derdini anlatmayı bilerek başladı. Kaptanlar sınıfına teşekkür ederiz.</blockquote>
+          <figcaption>M. T., 6 yaş velisi</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum koyu" id="kayit">
+  <div class="kap kayit-duzen">
+    <div>
+      <div class="bolum-bas">
+        <h2>2027–2028 ön kayıtları başladı</h2>
+        <p>Ücret, yaş grubuna ve tam gün ya da yarım gün seçimine göre değişir. Formu doldurun, aynı gün arayıp ücret ve kontenjan bilgisini verelim.</p>
+      </div>
+      <ol class="adimlar">
+        <li>Formu doldurun ya da WhatsApp'tan yazın.</li>
+        <li>Okulu birlikte gezelim, öğretmenlerle tanışın.</li>
+        <li>Çocuğunuz okulda bir deneme günü geçirsin.</li>
+        <li>Kararınızı verin, kaydı tamamlayalım.</li>
+      </ol>
+    </div>
+    <div class="form-kart">
+      <h3>Ön kayıt formu</h3>
+      <form id="kayit-form">
+        <div class="alan">
+          <label for="veli-ad">Adınız soyadınız</label>
+          <input id="veli-ad" name="veli-ad" type="text" autocomplete="name" required>
+        </div>
+        <div class="alan">
+          <label for="veli-tel">Telefon numaranız</label>
+          <input id="veli-tel" name="veli-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required>
+        </div>
+        <div class="iki">
+          <div class="alan">
+            <label for="cocuk-yas">Çocuğunuzun yaşı</label>
+            <select id="cocuk-yas" name="cocuk-yas" required>
+              <option value="">Seçin</option>
+              <option>2 yaş</option><option>3 yaş</option><option>4 yaş</option><option>5 yaş</option><option>6 yaş</option>
+            </select>
+          </div>
+          <div class="alan">
+            <label for="program">İlgilendiğiniz program</label>
+            <select id="program" name="program" required>
+              <option value="">Seçin</option>
+              <option>Tam gün</option><option>Yarım gün</option><option>Yaz okulu</option>
+            </select>
+          </div>
+        </div>
+        <div class="alan">
+          <label for="not">Eklemek istedikleriniz (isteğe bağlı)</label>
+          <textarea id="not" name="not"></textarea>
+        </div>
+        <details class="kvkk">
+          <summary>Aydınlatma metnini okuyun</summary>
+          <p>Bu formda paylaştığınız ad, telefon ve çocuğunuzun yaş bilgisi yalnızca ön kayıt görüşmesi için sizi aramak amacıyla kullanılır, üçüncü kişilerle paylaşılmaz ve kayıt dönemi sonunda silinir. Bilgilerinizin silinmesini dilediğiniz zaman isteyebilirsiniz.</p>
+        </details>
+        <label class="onay" for="kvkk-onay">
+          <input id="kvkk-onay" name="kvkk-onay" type="checkbox" required>
+          <span>Aydınlatma metnini okudum, bilgilerimin ön kayıt görüşmesi için kullanılmasını kabul ediyorum.</span>
+        </label>
+        <button class="btn btn-ana" type="submit">Ön kayıt talebini gönder</button>
+        <p class="form-mesaj" id="form-mesaj" role="status" tabindex="-1" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="sss">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Velilerin en çok sorduğu sorular</h2>
+    </div>
+    <div class="sss">
+      <details open>
+        <summary>Okula alışma süreci nasıl işliyor?</summary>
+        <p>İlk hafta çocuğunuz günde iki saat kalır, siz de okulda beklersiniz. Süreyi çocuğun rahatlığına göre her gün biraz uzatırız. Çoğu çocuk iki hafta içinde tam güne geçer.</p>
+      </details>
+      <details>
+        <summary>Servisiniz var mı?</summary>
+        <p>Var. Atakum ve İlkadım'da kapıdan kapıya servis yapıyoruz. Serviste her zaman bir rehber öğretmen bulunur.</p>
+      </details>
+      <details>
+        <summary>Çocuğumun gününü nasıl takip ederim?</summary>
+        <p>Öğretmen her akşam kısa bir gün özeti yazar. Ayda bir kez de birebir veli görüşmesi yaparız.</p>
+      </details>
+      <details>
+        <summary>Alerjisi olan çocuklar için ne yapıyorsunuz?</summary>
+        <p>Kayıt sırasında alerji formu doldurursunuz. Mutfakta alerjen listesi asılıdır ve o çocuk için ayrı tabak hazırlanır.</p>
+      </details>
+      <details>
+        <summary>Yarım gün seçeneği var mı?</summary>
+        <p>Var. 07.30–12.45 ya da 12.45–18.30 arasını seçebilirsiniz.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="bolum kumlu" id="iletisim">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Okulu gelin, yerinde görün</h2>
+      <p>Hafta içi her gün 10.00–16.00 arasında okulu gezdiriyoruz. Gelmeden önce haber verirseniz sınıf öğretmeniyle de tanıştırırız.</p>
+    </div>
+    <div class="iletisim-duzen">
+      <div class="adres">
+        <dl>
+          <div><dt>Adres</dt><dd>Sahil Caddesi No: 12, Atakum / Samsun <small>(örnek adres)</small></dd></div>
+          <div><dt>Telefon</dt><dd><a href="tel:+903620000000">0362 000 00 00</a> <small>(örnek numara)</small></dd></div>
+          <div><dt>Açık olduğumuz saatler</dt><dd>Hafta içi 07.30 – 18.30</dd></div>
+          <div><dt>Ulaşım</dt><dd>Tramvay durağına yürüyerek 4 dakika. Okulun önünde veli otoparkı var.</dd></div>
+        </dl>
+        <div class="dugmeler">
+          <a class="btn btn-ana" href="https://www.google.com/maps/search/?api=1&amp;query=Atakum+Samsun">Yol tarifi alın</a>
+          <a class="btn btn-ikinci" href="https://wa.me/?text=Merhaba%2C%20okulu%20ziyaret%20etmek%20istiyorum.">WhatsApp'tan yazın</a>
+        </div>
+      </div>
+      <div class="harita">
+        <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Okulun sahile ve tramvay hattına göre konumunu gösteren çizim">
+          <rect width="600" height="380" fill="#F3EEDB"/>
+          <path d="M0,0 H600 V104 C500,126 420,92 320,114 C220,136 120,106 0,128Z" fill="#8FD0DA"/>
+          <path d="M0,128 C120,106 220,136 320,114 C420,92 500,126 600,104 V122 C500,144 420,110 320,132 C220,154 120,124 0,146Z" fill="#F8E9C9"/>
+          <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+            <path d="M0,206 C150,186 320,214 600,190" stroke-width="16"/>
+            <path d="M120,150 V380" stroke-width="10"/>
+            <path d="M286,140 V380" stroke-width="10"/>
+            <path d="M460,128 V380" stroke-width="10"/>
+            <path d="M0,300 H600" stroke-width="10"/>
+          </g>
+          <path d="M0,176 C150,156 320,184 600,160" fill="none" stroke="#0B4F5E" stroke-width="3" stroke-dasharray="10 8"/>
+          <g fill="#0B4F5E"><circle cx="200" cy="170" r="7"/><circle cx="420" cy="170" r="7"/></g>
+          <g fill="#DCEBD3"><rect x="140" y="226" width="126" height="56" rx="10"/><rect x="480" y="222" width="100" height="60" rx="10"/><rect x="20" y="320" width="84" height="46" rx="10"/><rect x="306" y="320" width="136" height="46" rx="10"/></g>
+          <g font-family="Figtree, Segoe UI, sans-serif" font-size="14" fill="#0B4F5E" font-weight="700">
+            <text x="24" y="60">Karadeniz</text>
+            <text x="212" y="158">Tramvay durağı</text>
+          </g>
+          <path d="M370,214 c-22,0 -36,16 -36,34 c0,26 36,58 36,58 s36,-32 36,-58 c0,-18 -14,-34 -36,-34z" fill="#EF5B3F"/>
+          <circle cx="370" cy="248" r="13" fill="#FFFFFF"/>
+          <rect x="414" y="232" width="128" height="34" rx="17" fill="#FFFFFF" stroke="#0B4F5E" stroke-width="2"/>
+          <text x="478" y="254" text-anchor="middle" font-family="Figtree, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#0B4F5E">Kumdan Kale</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="alt">
+  <div class="kap alt-ic">
+    <div>
+      <strong>Kumdan Kale Anaokulu</strong>
+      <p>Atakum, Samsun. 2–6 yaş için tam gün ve yarım gün eğitim.</p>
+      <p>© 2026 Kumdan Kale Anaokulu. Bu sayfa bir tasarım demosudur.</p>
+    </div>
+    <nav aria-label="Alt bağlantılar">
+      <a href="#siniflar">Sınıflar</a>
+      <a href="#gun">Bir günümüz</a>
+      <a href="#yemek">Yemek menüsü</a>
+      <a href="#yorumlar">Veli yorumları</a>
+      <a href="#kayit">Ön kayıt</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="alt-cubuk">
+  <a href="tel:+903620000000">Ara</a>
+  <a href="https://wa.me/?text=Merhaba%2C%20%C3%B6n%20kay%C4%B1t%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp</a>
+  <a class="vurgu" href="#kayit">Ön kayıt yap</a>
+</div>
+
+<script>
+(function () {
+  var dugme = document.getElementById("menu-dugme");
+  var gezinti = document.getElementById("gezinti");
+  dugme.addEventListener("click", function () {
+    var acik = gezinti.classList.toggle("acik");
+    dugme.setAttribute("aria-expanded", acik ? "true" : "false");
+  });
+  gezinti.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") {
+      gezinti.classList.remove("acik");
+      dugme.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Bugünün menü kartını işaretle (hafta içi)
+  var kart = document.querySelector('.gun-kart[data-gun="' + new Date().getDay() + '"]');
+  if (kart) {
+    kart.classList.add("bugun");
+    var etiket = document.createElement("span");
+    etiket.className = "bugun-etiket";
+    etiket.textContent = "Bugün";
+    kart.querySelector("h3").appendChild(etiket);
+  }
+
+  // Ön kayıt formu: demo olduğu için hiçbir yere gönderilmez
+  var form = document.getElementById("kayit-form");
+  var mesaj = document.getElementById("form-mesaj");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var ad = document.getElementById("veli-ad").value.trim().split(" ")[0];
+    mesaj.textContent = "Teşekkürler " + ad + ", talebiniz alındı. Bu bir demo olduğu için form gönderilmedi. Gerçek sitede talep okulun WhatsApp'ına ve e-postasına düşer.";
+    mesaj.hidden = false;
+    form.reset();
+    mesaj.focus();
+  });
+})();
+</script>
+</body>
+</html>
